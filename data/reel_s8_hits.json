@@ -1,0 +1,146 @@
+{
+ "note": "slow-motion dirt, reel shot S8: n = picture 1 to 96, film frame = 280 + (n - 1)/8, slowed down eight times",
+ "hits": [
+  {
+   "n": 4,
+   "side": "left",
+   "size_mm": 52,
+   "kind": "clod",
+   "distance_mm": 126,
+   "speed_m_s": 11.2,
+   "hits_lens": false
+  },
+  {
+   "n": 9,
+   "side": "left",
+   "size_mm": 27,
+   "kind": "clod",
+   "distance_mm": 123,
+   "speed_m_s": 20.2,
+   "hits_lens": false
+  },
+  {
+   "n": 18,
+   "side": "left",
+   "size_mm": 28,
+   "kind": "clod",
+   "distance_mm": 122,
+   "speed_m_s": 21.5,
+   "hits_lens": false
+  },
+  {
+   "n": 23,
+   "side": "right",
+   "size_mm": 280,
+   "kind": "slab piece",
+   "distance_mm": 144,
+   "speed_m_s": 10.6,
+   "hits_lens": false
+  },
+  {
+   "n": 32,
+   "side": "lens",
+   "size_mm": 25,
+   "kind": "clod",
+   "distance_mm": 81,
+   "speed_m_s": 23.1,
+   "hits_lens": false
+  },
+  {
+   "n": 37,
+   "side": "lens",
+   "size_mm": 37,
+   "kind": "clod",
+   "distance_mm": 84,
+   "speed_m_s": 12.6,
+   "hits_lens": false
+  },
+  {
+   "n": 44,
+   "side": "right",
+   "size_mm": 280,
+   "kind": "slab piece",
+   "distance_mm": 144,
+   "speed_m_s": 11.7,
+   "hits_lens": false
+  },
+  {
+   "n": 58,
+   "side": "lens",
+   "size_mm": 28,
+   "kind": "clod",
+   "distance_mm": 88,
+   "speed_m_s": 18.9,
+   "hits_lens": false
+  },
+  {
+   "n": 65,
+   "side": "right",
+   "size_mm": 35,
+   "kind": "clod",
+   "distance_mm": 161,
+   "speed_m_s": 11.8,
+   "hits_lens": false
+  },
+  {
+   "n": 69,
+   "side": "right",
+   "size_mm": 36,
+   "kind": "clod",
+   "distance_mm": 117,
+   "speed_m_s": 21.0,
+   "hits_lens": false
+  },
+  {
+   "n": 77,
+   "side": "left",
+   "size_mm": 143,
+   "kind": "clod",
+   "distance_mm": 146,
+   "speed_m_s": 18.7,
+   "hits_lens": false
+  },
+  {
+   "n": 86,
+   "side": "left",
+   "size_mm": 247,
+   "kind": "slab piece",
+   "distance_mm": 138,
+   "speed_m_s": 13.1,
+   "hits_lens": false
+  },
+  {
+   "n": 92,
+   "side": "right",
+   "size_mm": 62,
+   "kind": "clod",
+   "distance_mm": 131,
+   "speed_m_s": 12.3,
+   "hits_lens": false
+  },
+  {
+   "n": 96,
+   "side": "lens",
+   "size_mm": 150,
+   "kind": "clod",
+   "distance_mm": 99,
+   "speed_m_s": 14.5,
+   "hits_lens": true
+  }
+ ],
+ "first_big_slab_lets_go": 11,
+ "slabs_let_go": [
+  11,
+  17,
+  27,
+  32,
+  39,
+  49,
+  58,
+  62,
+  73,
+  80,
+  84
+ ],
+ "lens_smears_from": 60
+}

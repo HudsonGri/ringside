@@ -1,0 +1,12 @@
+"""blender -b scenes/fab.blend -P glove_view.py -- [out=] [frame=60] [suit=0] : hero crop of the gloves on the wheel"""
+import bpy, sys, os, numpy as np
+from mathutils import Vector
+a = dict(q.split("=", 1) for q in (sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []) if "=" in q); R = os.path.expanduser("~/ring"); sys.path.insert(0, R + "/scripts"); import lib_ring as L; sc = bpy.context.scene
+D = np.load(R + "/out/glove_R_uv.npz"); mt = bpy.data.materials.new("GV"); mt.use_nodes = True; b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.60, .58, .55, 1); b.inputs["Roughness"].default_value = .85; b.inputs["Specular IOR Level"].default_value = .2
+for s, n in ((1, "GR"), (-1, "GL")):
+    v = D["v"]*np.array([s, 1, 1]); f = D["f"] if s > 0 else D["f"][:, ::-1]; me = bpy.data.meshes.new(n); me.from_pydata(v.tolist(), [], f.tolist()); [setattr(p, "use_smooth", True) for p in me.polygons]; ul = me.uv_layers.new(name="UV"); uvs = D["uv"] if s > 0 else D["uv"][:, ::-1]; ul.data.foreach_set("uv", uvs.reshape(-1)); gmt = bpy.data.materials.get("DRV_Glove_R" if s > 0 else "DRV_Glove_L"); me.materials.append(gmt or mt); o = bpy.data.objects.new(n, me); sc.collection.objects.link(o); o.parent = bpy.data.objects["STEER_PIVOT"]
+for o in bpy.data.objects:
+    if o.name.startswith(("DRV_Glove",)) or (o.name.startswith(("DRV_Suit", "DRV_Epaul", "DRV_Flange", "DRV_Belt")) and a.get("suit", "0") == "0"): o.hide_render = True
+L.gpu(96); sc.render.use_motion_blur = False; r_ = sc.render; r_.resolution_x, r_.resolution_y = 1920*2, 818*2; r_.use_border = r_.use_crop_to_border = True; x0, y0, x1, y1 = map(float, a.get("box", "640,200,1100,640").split(",")); r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y = x0/1920, x1/1920, 1 - y1/818, 1 - y0/818
+w_ = bpy.data.lights.new("fill", "AREA"); w_.energy = 14; w_.size = 1.2; wo = bpy.data.objects.new("fill", w_); sc.collection.objects.link(wo); wo.parent = bpy.data.objects["EGO"]; wo.location = (.45, -.1, 1.25); wo.rotation_euler = (Vector((.45, -.1, 1.25)) - Vector((-.2, .45, .7))).to_track_quat("Z", "Y").to_euler()
+sc.frame_set(int(a.get("frame", 60))); sc.view_settings.exposure = float(a.get("ev", 2.0)); im = r_.image_settings; im.file_format = "JPEG"; im.quality = 92; r_.filepath = a.get("out", R + "/renders/prev/_gv.jpg"); r_.use_file_extension = False; bpy.ops.render.render(write_still=True)

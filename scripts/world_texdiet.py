@@ -1,0 +1,5 @@
+"""Halve the scanned textures for the final file: 2k colour, 2k 8-bit height with dither (same value range). assets/world/tex -> assets/world/tex2k"""
+import os, sys, cv2, numpy as np
+A = os.path.expanduser("~/ring/assets/world/"); rng = np.random.default_rng(1)
+for n in ("asphalt_pit_lane", "asphalt_track", "forest_leaves_02", "forest_leaves_04", "leafy_grass", "grass_ground", "dry_decay_leaves", "winter_leaves", "brown_mud_03", "gravel_road"):
+    os.makedirs(A + "tex2k/" + n, exist_ok=True); c = cv2.imread(f"{A}tex/{n}/diff.jpg"); cv2.imwrite(f"{A}tex2k/{n}/diff.jpg", cv2.resize(c, (2048, 2048), interpolation=cv2.INTER_AREA), [1, 93]); d = cv2.imread(f"{A}tex/{n}/disp.png", cv2.IMREAD_UNCHANGED).astype(np.float32); d = d if d.ndim == 2 else d[..., 0]; d = cv2.resize(d, (2048, 2048), interpolation=cv2.INTER_AREA) / (65535. if d.max() > 256 else 255.); cv2.imwrite(f"{A}tex2k/{n}/disp.png", np.clip(d * 255 + rng.random(d.shape), 0, 255).astype(np.uint8)); print(n, c.shape, d.min().round(2), d.max().round(2))

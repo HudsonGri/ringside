@@ -1,0 +1,225 @@
+{
+ "film": "final4kb_g",
+ "exr": "final4k",
+ "patch": [
+  [
+   "/vol/out/patch6/W",
+   1500,
+   124,
+   40
+  ],
+  [
+   "/vol/out/patch6/H",
+   1240,
+   464,
+   40
+  ]
+ ],
+ "shots": [
+  {
+   "a": 1,
+   "b": 141,
+   "kind": "film",
+   "from": 143,
+   "name": "S1"
+  },
+  {
+   "a": 142,
+   "b": 453,
+   "kind": "reel",
+   "shot": "S23",
+   "run": "reel_S23c",
+   "name": "S2+S3",
+   "alt": "reel_S23IN",
+   "x0": 49,
+   "x1": 58,
+   "bare": "reel_S23Y",
+   "b0": 55,
+   "b1": 60
+  },
+  {
+   "a": 454,
+   "b": 549,
+   "kind": "sum",
+   "runs": [
+    "reel_S4a",
+    "reel_S4b"
+   ],
+   "name": "S4",
+   "ev": -0.35
+  },
+  {
+   "a": 550,
+   "b": 576,
+   "kind": "own",
+   "run": "reel_S5",
+   "name": "S5a",
+   "ev": -0.5
+  },
+  {
+   "a": 577,
+   "b": 636,
+   "kind": "own",
+   "run": "reel_S5b",
+   "name": "S5b",
+   "ev": -0.5,
+   "first": 28
+  },
+  {
+   "a": 637,
+   "b": 669,
+   "kind": "own",
+   "run": "reel_S5",
+   "name": "S5c",
+   "ev": -0.5,
+   "first": 88
+  },
+  {
+   "a": 670,
+   "b": 723,
+   "kind": "reel",
+   "shot": "S6",
+   "run": "reel_S6",
+   "name": "S6"
+  },
+  {
+   "a": 724,
+   "b": 765,
+   "kind": "reel",
+   "shot": "S6",
+   "run": "reel_S6c",
+   "first": 55,
+   "name": "S6b"
+  },
+  {
+   "a": 766,
+   "b": 849,
+   "kind": "reel",
+   "shot": "S7",
+   "run": "reel_S7d",
+   "name": "S7"
+  },
+  {
+   "a": 850,
+   "b": 850,
+   "kind": "own",
+   "run": "reel_S8b1",
+   "name": "S8a",
+   "ev": -1.95,
+   "first": 1
+  },
+  {
+   "a": 851,
+   "b": 945,
+   "kind": "own",
+   "run": "reel_S8b",
+   "name": "S8b",
+   "ev": -1.95,
+   "first": 2
+  },
+  {
+   "a": 946,
+   "b": 1005,
+   "kind": "reel",
+   "shot": "S9",
+   "run": "reel_S9e",
+   "name": "S9"
+  },
+  {
+   "a": 1006,
+   "b": 1023,
+   "kind": "reel",
+   "shot": "S10",
+   "run": "reel_S10b",
+   "name": "S10a",
+   "first": 1
+  },
+  {
+   "a": 1024,
+   "b": 1059,
+   "kind": "reel",
+   "shot": "S10",
+   "run": "reel_S10",
+   "name": "S10b",
+   "first": 19
+  },
+  {
+   "a": 1060,
+   "b": 1077,
+   "kind": "reel",
+   "shot": "S10",
+   "run": "reel_S10b",
+   "name": "S10c",
+   "first": 55
+  },
+  {
+   "a": 1078,
+   "b": 1197,
+   "from": 161,
+   "name": "S11",
+   "half": 5,
+   "parts": [
+    {
+     "at": 1,
+     "kind": "wirescan",
+     "wire": "reel_WIRE",
+     "scan": "reel_SCANF",
+     "gs": 1.6,
+     "gw": 0.85
+    },
+    {
+     "at": 25,
+     "kind": "reel",
+     "shot": "CLAY",
+     "run": "reel_CLAY",
+     "first": 161
+    },
+    {
+     "at": 49,
+     "kind": "reel",
+     "shot": "SUN",
+     "run": "reel_SUN",
+     "first": 161
+    },
+    {
+     "at": 73,
+     "kind": "raw"
+    },
+    {
+     "at": 97,
+     "kind": "film"
+    }
+   ]
+  },
+  {
+   "a": 1198,
+   "b": 1308,
+   "kind": "film",
+   "from": 281,
+   "name": "S12"
+  },
+  {
+   "a": 1309,
+   "b": 1366,
+   "kind": "black",
+   "name": "END"
+  }
+ ],
+ "text": [
+  {
+   "a": 455,
+   "b": 491,
+   "s": "Laser scan of the real Nürburgring",
+   "size": 40,
+   "fade": 5
+  },
+  {
+   "a": 1318,
+   "b": 1362,
+   "s": "Made with Claude in Blender",
+   "size": 40,
+   "pos": "c",
+   "fade": 8
+  }
+ ]
+}

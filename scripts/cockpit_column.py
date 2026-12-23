@@ -1,0 +1,21 @@
+# executed in cockpit_build.py's namespace (stage 3e): shift paddles on their own hinges, stalk legends, intercom box on the harness bar
+SA_ = V((0, -.964, .265)).normalized(); SC_ = V((-.3602, .4774, .7133)); WMx = cols(V((1, 0, 0)), SA_.cross(V((1, 0, 0))).normalized(), SA_, SC_)
+def empty(name, parent, m, col=C_DASH): e = bpy.data.objects.new(name, None); e.empty_display_size = .03; col.objects.link(e); e.parent = parent; e.matrix_local = m; return e
+pb_ = empty("PADDLE_BASE", ROOT, WMx); src = bpy.data.objects["PADDLES"]; pm_ = src.data.materials[0]
+LIFT_ = .0080      # both paddles stand on 8 mm spacer blocks, as racers fit them: nearer to the fingers
+for nm, sx, hook in (("R", 1, (.1500, .0300, -.0600 + LIFT_)), ("L", -1, (-.1480, .0400, -.0595 + LIFT_))):      # hook = where the fingertip used to pull; the hinge lies 71.6 mm further in
+    h = V((hook[0] - sx * .0716, hook[1], hook[2] + .0040)); e = empty(f"PADDLE_{nm}_PIVOT", pb_, Matrix.Translation(h)); bm = bmesh.new(); bm.from_mesh(src.data); bm.transform(Matrix.Translation(-h) @ WMx.inverted() @ src.matrix_local); bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.co.x + h.x) * sx <= 0], context="VERTS"); n_ = len(bm.faces); o = G.obj(f"PADDLE_{nm}", bm, C_DASH, pm_, e, True, 35); o.matrix_local = Matrix.Identity(4)
+    text("+" if sx > 0 else "\u2212", .0125, Matrix.Translation(-h) @ Matrix.Translation((sx * .1455, .0500, -.0536)), "PADDLE_mark", M.label_white, C_DASH, "SairaCondensed-Bold.ttf", parent=e); print("NOTE COLUMN paddle", nm, "faces", n_, "hinge", [round(c, 4) for c in h])
+bpy.data.objects.remove(src)
+ST_ = Surf([bpy.data.objects["STALKS"]])
+for x, y, lines in ((1026, 471, ("OFF", "INT")),):
+    l, n = ST_.px(x, y)
+    if not l: print("NOTE COLUMN stalk missed", x, y); continue
+    q = V(C.ray(x + 6, y)) - V(C.ray(x, y)); X_ = face((l + n * .00025, n), q)
+    for k, t_ in enumerate(lines): text(t_, .0044, X_ @ Matrix.Translation((0, .0026 - .0054 * k, 0)), "STALK_legend", M.label_white, C_DASH, "SairaCondensed-Bold.ttf")
+# intercom: small box on the harness bar behind the seats; its socket looks at the driver's right shoulder
+IC = V((-.052, -.232, .775)); iz = (V((-.158, -.080, .846)) - IC).normalized(); ix = V((0, 0, 1)).cross(iz).normalized(); IM = cols(ix, iz.cross(ix), iz, IC); HB_ = CAGE["harness"]; near_ = Surf([o for o in C_CAGE.objects if o.type == "MESH" and not o.name.startswith("CAGE_harness") and o.name.startswith("CAGE_")]); jb = min((j for j in range(3, len(HB_) - 3) if near_.near(HB_[j])[2] > TR2 + .022), key=lambda j: (HB_[j] - IC).length); hb = HB_[jb]; print("NOTE COLUMN intercom clamp", [round(c, 3) for c in hb], "free mm", round(1000 * (near_.near(hb)[2] - TR2)))
+G.box((.074, .046, .028), "INTERCOM_box", C_KIT, M.crackle, IM @ Matrix.Translation((.010, 0, -.0150)), ROOT, .0030, 3); G.lathe([(.0100, -.0012), (.0100, .0016), (.0088, .0026), (.0070, .0026), (.0066, .0004), (.0066, -.0100), (0, -.0100)], "INTERCOM_socket", C_KIT, M.satin, IM, ROOT, 40, 35); G.lathe([(0, -.0095), (.0016, -.0095), (.0016, .0002), (0, .0004)], "INTERCOM_pin", C_KIT, M.chrome, IM, ROOT, 16)
+for k, x in enumerate((.0225, .0385)): G.lathe([(0, 0), (.0052, 0), (.0050, .0080), (.0044, .0088), (0, .0088)], "INTERCOM_knob", C_KIT, M.satin, IM @ Matrix.Translation((x, .0040, -.0010)), ROOT, 80, 32, knurl=(20, .0004, .0010, .0076)); text(("VOL 1", "VOL 2")[k], .0030, IM @ Matrix.Translation((x, -.0070, -.0008)), "INTERCOM_text", M.label_white, C_KIT)
+text("INTERCOM", .0042, IM @ Matrix.Translation((.012, .0165, -.0008)), "INTERCOM_text", M.label_white, C_KIT, "SairaCondensed-Bold.ttf"); G.lathe([(.0016, 0), (.0014, .0010), (0, .0016)], "INTERCOM_led", C_KIT, M.led_off, IM @ Matrix.Translation((.0305, -.0145, -.0010)), ROOT, 18)
+bt = IC - iz * .030 - V((0, 0, .012)); G.sweep(G.smooth_path([bt - V((0, .0035, 0)), bt - V((0, .008, .030)), V((hb.x, hb.y - .004, hb.z + TR2 + .020)), hb + V((0, 0, TR2 + .0052))], .004, .010), G.rrect(.0030, .030, .0010, 3), "INTERCOM_bracket", C_KIT, M.anod_grey, ROOT, up=V((0, 1, 0)), angle=35); G.lathe([(TR + .0002, -.012), (TR + .0036, -.012), (TR + .0036, .012), (TR + .0002, .012), (TR + .0002, -.012)], "INTERCOM_clamp", C_KIT, M.anod_grey, Mz(hb, HB_[jb + 2] - HB_[jb - 2]), ROOT, 56, 35, caps=False)

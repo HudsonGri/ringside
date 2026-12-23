@@ -1,0 +1,12 @@
+"""Shaded orthographic views of out/glove_R.npz with a millimetre grid, plus vertex pick maps (tmp/gv_*.npz). venv."""
+import numpy as np, cv2, os
+R = os.path.expanduser("~/ring"); D = np.load(R + "/out/glove_R.npz"); V, F = D["v"].astype(float)*1000, D["f"]; c = D["centre"]*1000; ax = D["axis"]
+n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); N = np.zeros_like(V); [np.add.at(N, F[:, i], n) for i in range(3)]; N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
+up0 = np.array([0, 0, 1.0]); fwd = -ax/np.linalg.norm(ax)
+def view(d, up, name, px=.22, W=1000):
+    d = d/np.linalg.norm(d); r = np.cross(up, d); r /= np.linalg.norm(r); u = np.cross(d, r); X = (V - c) @ r/px + W/2; Y = W/2 - (V - c) @ u/px; Z = (V - c) @ d; T = np.concatenate([V, (V[F].mean(1)), (V[F[:, [0, 1]]].mean(1)), (V[F[:, [1, 2]]].mean(1))]); NT = np.concatenate([N, *[N[F[:, 0]]]*3]); I = np.concatenate([np.arange(len(V)), F[:, 0], F[:, 0], F[:, 1]])
+    xi = np.round((T - c) @ r/px + W/2).astype(int); yi = np.round(W/2 - (T - c) @ u/px).astype(int); zz = (T - c) @ d; k = (xi >= 0) & (xi < W) & (yi >= 0) & (yi < W) & (NT @ d > -.05); o = np.argsort(zz[k]); im = np.zeros((W, W), np.float32); idx = -np.ones((W, W), int); xi, yi = xi[k][o], yi[k][o]; L = np.clip(NT[k][o] @ ((d*.55 + u*.6 + r*-.35)/1.0), 0, 1)*.85 + .1; im[yi, xi] = L; idx[yi, xi] = I[k][o]; g = (im*255).astype(np.uint8); g = cv2.morphologyEx(g, cv2.MORPH_CLOSE, np.ones((3, 3))); g = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
+    for q in range(0, W, 100): cv2.line(g, (q, 0), (q, W), (90, 60, 0), 1); cv2.line(g, (0, q), (W, q), (90, 60, 0), 1); cv2.putText(g, str(q), (q+2, 12), 0, .4, (0, 255, 255), 1); cv2.putText(g, str(q), (2, q+12), 0, .4, (0, 255, 255), 1)
+    cv2.putText(g, name, (12, W - 14), 0, .8, (0, 255, 0), 2); np.savez(R + f"/tmp/gv_{name}.npz", idx=idx, d=d, r=r, u=u); return g
+b = np.array([0, -1.0, 0]); o_ = np.array([1.0, 0, 0]); [cv2.imwrite(R + f"/renders/prev/_gv_{n_}.jpg", view(d_, u_, n_), [cv2.IMWRITE_JPEG_QUALITY, 92]) for d_, u_, n_ in ((o_ + .55*b + .45*up0, up0, "hero"), (o_ + .1*b, up0, "outside"), (up0 + .35*o_ - .35*b, fwd, "top"), (-o_ + .55*b + .35*up0, up0, "left"))]
+cv2.imwrite(R + "/renders/prev/_gviews.jpg", np.vstack([np.hstack([view(o_ + .25*b, up0, "outside"), view(b + .15*o_ + .5*up0, up0, "driver")]), np.hstack([view(up0 + .2*b + .3*o_, fwd, "above"), view(-o_ + .4*b, up0, "inside")])]), [cv2.IMWRITE_JPEG_QUALITY, 90])
