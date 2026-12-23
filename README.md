@@ -1,8 +1,10 @@
 # Ringside
 
+[![Behind the scenes](docs/behind_the_scenes.webp)](../../releases/download/v1.0/ringside_behind_the_scenes_4k.mp4)
+
 Seventeen seconds in the passenger seat at the Nürburgring. Made in Blender with Claude.
 
-![Film view](docs/film_view.jpg)
+In 4K with sound: [behind the scenes](../../releases/download/v1.0/ringside_behind_the_scenes_4k.mp4), [the film](../../releases/download/v1.0/ringside_4k.mp4)
 
 ## Open it
 
@@ -18,9 +20,9 @@ Cameras are in the collection `VIEWS`. `CAM_HERO` is the film camera.
 
 | | |
 | --- | --- |
-| ![](docs/overhead.jpg) | ![](docs/clay.jpg) |
-| ![](docs/dirt.jpg) | ![](docs/helmet.jpg) |
-| ![](docs/seat.jpg) | ![](docs/laser_scan.jpg) |
+| ![](docs/film_view.jpg) | ![](docs/clay.jpg) |
+| ![](docs/overhead.jpg) | ![](docs/dirt.jpg) |
+| ![](docs/helmet.jpg) | ![](docs/laser_scan.jpg) |
 
 ## Folders
 
